@@ -77,6 +77,33 @@
   <footer>
     © 2026 Trabaho Ta | Inopacan, Leyte
   </footer>
+<!-- TRABAHO TA: Registration and Login -->
+<section id="account-section" style="max-width:500px;margin:30px auto;padding:20px;background:#f5f7fa;border-radius:12px;">
+  <h2 style="text-align:center;color:#16734a;">TRABAHO TA</h2>
+  <h3>Create Your Account</h3>
+
+  <form id="registerForm">
+    <label>Full Name</label>
+    <input id="fullName" type="text" placeholder="Enter your name" required style="width:100%;padding:12px;margin:8px 0;">
+
+    <label>Email Address</label>
+    <input id="email" type="email" placeholder="Enter your email" required style="width:100%;padding:12px;margin:8px 0;">
+
+    <label>Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters" required minlength="6" style="width:100%;padding:12px;margin:8px 0;">
+
+    <label>Account Type</label>
+    <select id="accountType" required style="width:100%;padding:12px;margin:8px 0;">
+      <option value="jobseeker">Job Seeker</option>
+      <option value="employer">Employer</option>
+    </select>
+
+    <button type="submit" style="width:100%;padding:13px;background:#16734a;color:white;border:0;border-radius:8px;">REGISTER</button>
+  </form>
+
+  <p id="accountMessage"></p>
+</section>
+
 </body>
 </html>
 
