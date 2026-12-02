@@ -202,11 +202,13 @@ loginForm.addEventListener("submit", async (event) => {
   message.textContent = "Logging in...";
 
   try {
-    const result = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+    const userDoc = await getDoc(doc(db, "users", result.user.uid));
+
+if (!userDoc.exists()) {
+  throw new Error("User profile not found.");
+}
+
+const userData = userDoc.data();
 
     message.textContent =
       "Welcome back to TRABAHO TA! Login successful.";
