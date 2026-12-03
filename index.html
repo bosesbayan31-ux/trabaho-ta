@@ -334,9 +334,11 @@ console.log("Job documents:", snapshot.docs.map(d => d.id)); jobList.innerHTML =
     });
 
   } catch (error) {
-    jobList.textContent =
-      "Unable to load jobs: " + error.message;
-  }
+  console.error("LOAD JOBS ERROR:", error.code, error.message);
+
+  jobList.textContent =
+    "Unable to load jobs: " + error.message;
+}
 }
 window.loadJobs = loadJobs;
 // EMPLOYER VIEW APPLICATIONS FUNCTION
