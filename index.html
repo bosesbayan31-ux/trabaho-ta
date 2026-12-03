@@ -335,7 +335,45 @@ async function loadJobs() {
   }
 }
 window.loadJobs = loadJobs;
-// EMPLOYER POST JOB FUNCTION
+// EMPLOYER VIEW APPLICATIONS FUNCTION
+const viewApplicationsBtn = document.getElementById("viewApplicationsBtn");
+const applicationsList = document.getElementById("applicationsList");
+
+viewApplicationsBtn.addEventListener("click", async () => {
+  applicationsList.textContent = "Loading applications...";
+
+  try {
+    const applicationsQuery = query(
+      collection(db, "applications")
+    );
+
+    const snapshot = await getDocs(applicationsQuery);
+
+    if (snapshot.empty) {
+      applicationsList.textContent = "No applications yet.";
+      return;
+    }
+
+    applicationsList.innerHTML = "";
+
+    snapshot.forEach((application) => {
+      const data = application.data();
+
+      const item = document.createElement("div");
+      item.innerHTML = `
+        <h4>${data.fullName || "Job Seeker"}</h4>
+        <p>${data.jobTitle || "Job Application"}</p>
+        <p>${data.email || ""}</p>
+      `;
+
+      applicationsList.appendChild(item);
+    });
+
+  } catch (error) {
+    applicationsList.textContent =
+      "Error loading applications: " + error.message;
+  }
+});// EMPLOYER POST JOB FUNCTION
 const jobForm = document.getElementById("jobForm");
 
 jobForm.addEventListener("submit", async (event) => {
