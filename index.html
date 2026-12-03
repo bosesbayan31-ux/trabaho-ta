@@ -294,7 +294,7 @@ jobForm.addEventListener("submit", async (event) => {
       description: description,
       municipality: municipality,
       province: "Leyte",
-      employerId: auth.currentUser.uid,
+      uid: auth.currentUser.uid,
       createdAt: serverTimestamp()
     });
 
