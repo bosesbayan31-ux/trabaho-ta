@@ -221,7 +221,11 @@ if (!userDoc.exists()) {
 }
 
 const userData = userDoc.data();
-
+if (userData.accountType === "jobseeker") {
+  document.getElementById("jobseekerDashboard").style.display = "block";
+  document.getElementById("dashboardName").textContent =
+    "Hello, " + userData.fullName + "!";
+}
     message.textContent =
       "Welcome back to TRABAHO TA! Login successful.";
 
