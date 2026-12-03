@@ -328,7 +328,7 @@ async function loadJobs() {
       "Unable to load jobs: " + error.message;
   }
 }
-
+window.loadJobs = loadJobs;
 // EMPLOYER POST JOB FUNCTION
 const jobForm = document.getElementById("jobForm");
 
