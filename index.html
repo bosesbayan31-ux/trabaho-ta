@@ -250,8 +250,7 @@ async function loadJobs() {
   jobList.textContent = "Loading available jobs...";
 
   try {
-    const snapshot = await getDocs(collection(db, "posts"));
-
+    const snapshot = await getDocs(collection(db, "post"));
     jobList.innerHTML = "";
 
     if (snapshot.empty) {
