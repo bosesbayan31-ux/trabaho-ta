@@ -344,8 +344,9 @@ viewApplicationsBtn.addEventListener("click", async () => {
 
   try {
     const applicationsQuery = query(
-      collection(db, "applications")
-    );
+  collection(db, "applications"),
+  where("employerId", "==", auth.currentUser.uid)
+);
 
     const snapshot = await getDocs(applicationsQuery);
 
