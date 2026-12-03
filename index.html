@@ -214,6 +214,8 @@ loginForm.addEventListener("submit", async (event) => {
   message.textContent = "Logging in...";
 
   try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+
     const userDoc = await getDoc(doc(db, "users", result.user.uid));
 
 if (!userDoc.exists()) {
