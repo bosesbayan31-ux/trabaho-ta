@@ -238,6 +238,7 @@ registerForm.addEventListener("submit", async (event) => {
 });
 // TRABAHO TA LOGIN FUNCTION
 const loginForm = document.getElementById("loginForm");
+
 async function loadJobs() {
   const jobList = document.getElementById("jobList");
   jobList.textContent = "Loading available jobs...";
@@ -259,22 +260,75 @@ async function loadJobs() {
       const title = document.createElement("h3");
       const description = document.createElement("p");
       const location = document.createElement("p");
+      const applyButton = document.createElement("button");
+      const message = document.createElement("p");
 
-      title.textContent = job.title || job.jobTitle || "Job opportunity";
-      description.textContent = job.description || "No description provided.";
-      location.textContent = job.municipality || "Inopacan, Leyte";
+      title.textContent =
+        job.title || job.jobTitle || "Job opportunity";
+
+      description.textContent =
+        job.description || "No description provided.";
+
+      location.textContent =
+        job.municipality || "Inopacan, Leyte";
+
+      applyButton.textContent = "Apply Now";
+      applyButton.type = "button";
+
+      applyButton.addEventListener("click", async () => {
+        const user = auth.currentUser;
+
+        if (!user) {
+          message.textContent = "Please login first to apply.";
+          return;
+        }
+
+        if (user.uid === (job.uid || job.employerId)) {
+          message.textContent =
+            "You cannot apply to your own job.";
+          return;
+        }
+
+        applyButton.disabled = true;
+        message.textContent = "Submitting application...";
+
+        try {
+          await setDoc(doc(collection(db, "applications")), {
+            jobId: jobDoc.id,
+            jobTitle: job.title || job.jobTitle || "Job opportunity",
+            employerId: job.uid || job.employerId,
+            applicantId: user.uid,
+            applicantEmail: user.email || "",
+            status: "pending",
+            createdAt: serverTimestamp()
+          });
+
+          message.textContent =
+            "Application submitted successfully!";
+
+        } catch (error) {
+          message.textContent =
+            "Application error: " + error.message;
+
+          applyButton.disabled = false;
+        }
+      });
 
       card.appendChild(title);
       card.appendChild(description);
       card.appendChild(location);
+      card.appendChild(applyButton);
+      card.appendChild(message);
+
       jobList.appendChild(card);
     });
 
   } catch (error) {
-    jobList.textContent = "Unable to load jobs: " + error.message;
+    jobList.textContent =
+      "Unable to load jobs: " + error.message;
   }
 }
-window.loadJobs = loadJobs;
+
 // EMPLOYER POST JOB FUNCTION
 const jobForm = document.getElementById("jobForm");
 
