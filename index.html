@@ -344,6 +344,49 @@ console.log("Job documents:", snapshot.docs.map(d => d.id)); jobList.innerHTML =
 }
 }
 window.loadJobs = loadJobs;
+  async function loadMyApplications() {
+  const list = document.getElementById("myApplicationsList");
+
+  if (!auth.currentUser) {
+    list.textContent = "Please login first.";
+    return;
+  }
+
+  list.textContent = "Loading your applications...";
+
+  try {
+    const q = query(
+      collection(db, "applications"),
+      where("applicantId", "==", auth.currentUser.uid)
+    );
+
+    const snapshot = await getDocs(q);
+
+    if (snapshot.empty) {
+      list.textContent = "No applications yet.";
+      return;
+    }
+
+    list.innerHTML = "";
+
+    snapshot.forEach((application) => {
+      const data = application.data();
+
+      const item = document.createElement("div");
+      item.innerHTML = `
+        <h3>${data.jobTitle || "Job Application"}</h3>
+        <p>Status: ${data.status || "Pending"}</p>
+      `;
+
+      list.appendChild(item);
+    });
+
+  } catch (error) {
+    list.textContent = "Error: " + error.message;
+  }
+}
+
+window.loadMyApplications = loadMyApplications;
 // EMPLOYER VIEW APPLICATIONS FUNCTION
 const viewApplicationsBtn = document.getElementById("viewApplicationsBtn");
 const applicationsList = document.getElementById("applicationsList");
