@@ -136,6 +136,28 @@
 <div id="jobList">
   <p>Tap Find Jobs to see available jobs.</p>
 </div></section>
+<section id="employerDashboard" style="display:none; padding:20px;">
+  <h2>Welcome to TRABAHO TA!</h2>
+  <p id="employerName"></p>
+  <h3>Employer Dashboard</h3>
+
+  <h3>Post a Job</h3>
+  <form id="jobForm">
+    <input id="jobTitle" type="text"
+      placeholder="Job Title" required>
+
+    <textarea id="jobDescription"
+      placeholder="Job Description" required></textarea>
+
+    <input id="jobMunicipality" type="text"
+      value="Inopacan, Leyte" required>
+
+    <button type="submit">Post Job</button>
+  </form>
+
+  <p id="jobMessage"></p>
+</section>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
