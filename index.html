@@ -210,7 +210,42 @@ registerForm.addEventListener("submit", async (event) => {
 });
 // TRABAHO TA LOGIN FUNCTION
 const loginForm = document.getElementById("loginForm");
+async function loadJobs() {
+  const jobList = document.getElementById("jobList");
+  jobList.textContent = "Loading available jobs...";
 
+  try {
+    const snapshot = await getDocs(collection(db, "posts"));
+
+    jobList.innerHTML = "";
+
+    if (snapshot.empty) {
+      jobList.textContent = "No jobs available yet.";
+      return;
+    }
+
+    snapshot.forEach((jobDoc) => {
+      const job = jobDoc.data();
+
+      const card = document.createElement("div");
+      const title = document.createElement("h3");
+      const description = document.createElement("p");
+      const location = document.createElement("p");
+
+      title.textContent = job.title || job.jobTitle || "Job opportunity";
+      description.textContent = job.description || "No description provided.";
+      location.textContent = job.municipality || "Inopacan, Leyte";
+
+      card.appendChild(title);
+      card.appendChild(description);
+      card.appendChild(location);
+      jobList.appendChild(card);
+    });
+
+  } catch (error) {
+    jobList.textContent = "Unable to load jobs: " + error.message;
+  }
+}
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
