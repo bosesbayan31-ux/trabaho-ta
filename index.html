@@ -300,8 +300,10 @@ jobForm.addEventListener("submit", async (event) => {
 
   } catch (error) {
     message.textContent = "Error posting job: " + error.message;
-  }
-});loginForm.addEventListener("submit", async (event) => {
+    }
+});
+
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = document.getElementById("loginEmail").value.trim();
