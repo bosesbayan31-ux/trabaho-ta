@@ -2,510 +2,959 @@
 <!DOCTYPE html>
 <html lang="ceb">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trabaho Ta | Inopacan, Leyte</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #183153;
-    }
-    header {
-      background: #075e45;
-      color: white;
-      padding: 25px 15px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 30px; }
-    main {
-      max-width: 600px;
-      margin: 25px auto;
-      padding: 15px;
-    }
-    .card {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px #0001;
-    }
-    button {
-      background: #087f5b;
-      color: white;
-      border: 0;
-      padding: 13px 18px;
-      border-radius: 7px;
-      width: 100%;
-      font-size: 16px;
-      margin-top: 10px;
-    }
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #64748b;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabaho Ta | Inopacan, Leyte</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #183153;
+}
+
+header {
+  background: #075e45;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 { margin: 0; font-size: 30px; }
+
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card, .dashboard-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px #0001;
+}
+
+button {
+  background: #087f5b;
+  color: white;
+  border: 0;
+  padding: 13px 18px;
+  border-radius: 7px;
+  width: 100%;
+  font-size: 16px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+textarea { min-height: 100px; }
+
+.danger { background: #b91c1c; }
+.secondary { background: #475569; }
+.accept { background: #087f5b; }
+.reject { background: #b91c1c; }
+
+.job-card, .application-card {
+  border: 1px solid #dbe3eb;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 9px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+
+.dashboard {
+  display: none;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.message {
+  overflow-wrap: anywhere;
+}
+
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>TRABAHO TA</h1>
-    <p>Trabaho para sa mga taga-Inopacan!</p>
-    <p>Inopacan, Leyte</p>
-  </header>
 
-  <main>
-    <section class="card">
-      <h2>Welcome sa Trabaho Ta!</h2>
-      <p>Ang online job platform nga nagdugtong sa mga nangitag trabaho ug mga employer.</p>
-    </section>
+<header>
+<h1>TRABAHO TA</h1>
+<p>Trabaho para sa mga taga-Inopacan!</p>
+<p>Inopacan, Leyte</p>
+</header>
 
-    <section class="card">
-      <h2>Job Seeker</h2>
-      <p>Nangita ka og trabaho? Diri magsugod ang imong oportunidad.</p>
-      <button type="button" onclick="document.getElementById('login-section').scrollIntoView({behavior:'smooth'})">
-  Find a Job
-</button>
-    </section>
+<main>
 
-    
 <section class="card">
-  <h2>Employer</h2>
-  <p>Nangita ka og empleyado? I-post ang imong job vacancy.</p>
-  <button type="button" onclick="document.getElementById('loginForm').scrollIntoView({behavior:'smooth'})">
-    Employer Login
-  </button>
+<h2>Welcome sa Trabaho Ta!</h2>
+<p>
+Ang online job platform nga nagdugtong sa mga
+nangitag trabaho ug mga employer.
+</p>
 </section>
 
-  </main>
-
-  <footer>
-    © 2026 Trabaho Ta | Inopacan, Leyte
-  </footer>
-<!-- TRABAHO TA: Registration and Login -->
-
-<!-- TRABAHO TA REGISTRATION -->
-<section id="account-section" style="max-width:500px;margin:30px auto;padding:20px;background:#f5f7fa;border-radius:12px;">
-  <h2 style="text-align:center;color:#16734a;">TRABAHO TA</h2>
-  <h3>Create Your Account</h3>
-
-  <form id="registerForm">
-    <label>Full Name</label>
-    <input id="fullName" type="text" required style="width:100%;padding:12px;margin:8px 0;">
-
-    <label>Email Address</label>
-    <input id="email" type="email" required style="width:100%;padding:12px;margin:8px 0;">
-
-    <label>Password</label>
-    <input id="password" type="password" minlength="6" required style="width:100%;padding:12px;margin:8px 0;">
-
-    <label>Account Type</label>
-    <select id="accountType" required style="width:100%;padding:12px;margin:8px 0;">
-      <option value="jobseeker">Job Seeker</option>
-      <option value="employer">Employer</option>
-    </select>
-
-    <button type="submit">REGISTER</button>
-  </form>
-  <p id="accountMessage"></p>
+<section class="card">
+<h2>Job Seeker</h2>
+<p>Nangita ka og trabaho? Diri magsugod ang imong oportunidad.</p>
+<button type="button"
+onclick="document.getElementById('login-section').scrollIntoView({behavior:'smooth'})">
+Find a Job
+</button>
 </section>
 
-<!-- TRABAHO TA LOGIN -->
-<section id="login-section" style="max-width:500px;margin:30px auto;padding:20px;background:#f5f7fa;border-radius:12px;">
-  <h2 style="text-align:center;color:#16734a;">WELCOME BACK!</h2>
-  <h3>Login to Your Account</h3>
-
-  <form id="loginForm">
-    <label>Email Address</label>
-    <input id="loginEmail" type="email" required style="width:100%;padding:12px;margin:8px 0;">
-
-    <label>Password</label>
-    <input id="loginPassword" type="password" required style="width:100%;padding:12px;margin:8px 0;">
-
-    <button type="submit">LOGIN</button>
-  </form>
-  <p id="loginMessage"></p>
+<section class="card">
+<h2>Employer</h2>
+<p>Nangita ka og empleyado? I-post ang imong job vacancy.</p>
+<button type="button"
+onclick="document.getElementById('login-section').scrollIntoView({behavior:'smooth'})">
+Employer Login
+</button>
 </section>
-<section id="jobseekerDashboard" style="display:none; padding:20px;">
-  <h2>Welcome to TRABAHO TA!</h2>
-  <p id="dashboardName"></p>
-  <h3>Job Seeker Dashboard</h3>
 
-  <div>
-    <button type="button" onclick="window.loadJobs()">Find Jobs</button>
+</main>
+
+<!-- REGISTRATION -->
+
+<section id="account-section" class="card"
+style="max-width:500px;margin:30px auto;">
+
+<h2>TRABAHO TA</h2>
+<h3>Create Your Account</h3>
+
+<form id="registerForm">
+
+<label>Full Name</label>
+<input id="fullName" type="text" required>
+
+<label>Email Address</label>
+<input id="email" type="email" required>
+
+<label>Password</label>
+<input id="password" type="password" minlength="6" required>
+
+<label>Account Type</label>
+<select id="accountType" required>
+<option value="jobseeker">Job Seeker</option>
+<option value="employer">Employer</option>
+</select>
+
+<button type="submit">REGISTER</button>
+
+</form>
+
+<p id="accountMessage" class="message"></p>
+</section>
+
+<!-- LOGIN -->
+
+<section id="login-section" class="card"
+style="max-width:500px;margin:30px auto;">
+
+<h2>WELCOME BACK!</h2>
+<h3>Login to Your Account</h3>
+
+<form id="loginForm">
+
+<label>Email Address</label>
+<input id="loginEmail" type="email" required>
+
+<label>Password</label>
+<input id="loginPassword" type="password" required>
+
+<button type="submit">LOGIN</button>
+
+</form>
+
+<p id="loginMessage" class="message"></p>
+</section>
+
+<!-- JOB SEEKER DASHBOARD -->
+
+<section id="jobseekerDashboard" class="dashboard">
+
+<div class="dashboard-card">
+
+<h2>Welcome to TRABAHO TA!</h2>
+<p id="dashboardName"></p>
+<h3>Job Seeker Dashboard</h3>
+
+<button type="button" onclick="window.loadJobs()">
+Find Jobs
+</button>
+
+<div id="jobList">
+<p>Tap Find Jobs to see available jobs.</p>
+</div>
+
+<hr>
+
+<h3>My Applications</h3>
 
 <button type="button" onclick="window.loadMyApplications()">
-  My Applications
+My Applications
 </button>
-<div id="myApplicationsList">
-  <p>Tap My Applications to see your applications.</p>
-</div>
-<button type="button">My Profile</button>
 
-  <p>Find job opportunities in Inopacan, Leyte.</p>
-<div id="jobList">
-  <p>Tap Find Jobs to see available jobs.</p>
-</div></section>
-<section id="employerDashboard" style="display:none; padding:20px;">
-  <h2>Welcome to TRABAHO TA!</h2>
-  <p id="employerName"></p>
-  <h3>Employer Dashboard</h3>
-<button id="viewApplicationsBtn" type="button">
-  View Applications
+<div id="myApplicationsList">
+<p>Tap My Applications to see your applications.</p>
+</div>
+
+<button type="button" class="danger" onclick="window.logoutUser()">
+LOGOUT
+</button>
+
+</div>
+</section>
+
+<!-- EMPLOYER DASHBOARD -->
+
+<section id="employerDashboard" class="dashboard">
+
+<div class="dashboard-card">
+
+<h2>Welcome to TRABAHO TA!</h2>
+<p id="employerName"></p>
+<h3>Employer Dashboard</h3>
+
+<h3>Post a Job</h3>
+
+<form id="jobForm">
+
+<input id="jobTitle" type="text"
+placeholder="Job Title" required>
+
+<textarea id="jobDescription"
+placeholder="Job Description" required></textarea>
+
+<input id="jobMunicipality" type="text"
+value="Inopacan, Leyte" required>
+
+<button type="submit">POST JOB</button>
+
+</form>
+
+<p id="jobMessage" class="message"></p>
+
+<hr>
+
+<h3>My Job Posts</h3>
+
+<button type="button" onclick="window.loadMyJobs()">
+Manage My Job Posts
+</button>
+
+<div id="myJobsList">
+<p>Tap Manage My Job Posts to see your jobs.</p>
+</div>
+
+<hr>
+
+<h3>Applications Received</h3>
+
+<button type="button" id="viewApplicationsBtn">
+View Applications
 </button>
 
 <div id="applicationsList">
-  <p>Tap View Applications to see applicants.</p>
+<p>Tap View Applications to see applicants.</p>
 </div>
-  <h3>Post a Job</h3>
-  <form id="jobForm">
-    <input id="jobTitle" type="text"
-      placeholder="Job Title" required>
 
-    <textarea id="jobDescription"
-      placeholder="Job Description" required></textarea>
+<button type="button" class="danger" onclick="window.logoutUser()">
+LOGOUT
+</button>
 
-    <input id="jobMunicipality" type="text"
-      value="Inopacan, Leyte" required>
-
-    <button type="submit">Post Job</button>
-  </form>
-
-  <p id="jobMessage"></p>
+</div>
 </section>
 
+<footer>
+© 2026 Trabaho Ta | Inopacan, Leyte
+</footer>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+signOut
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
 import {
-    getFirestore,
-  doc,
-  setDoc,
-  getDoc,
-  collection,
-  getDocs,
-  query,
-  where,
-  orderBy,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+getFirestore,
+doc,
+setDoc,
+getDoc,
+collection,
+getDocs,
+query,
+where,
+serverTimestamp,
+updateDoc,
+deleteDoc
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
+
 const firebaseConfig = {
-  apiKey: "AIzaSyDqnnRNmKsAq_0m3rV64XVQp3TDK8kkWl0",
-  authDomain: "trabahao-ta-inopacan.firebaseapp.com",
-  projectId: "trabahao-ta-inopacan",
-  storageBucket: "trabahao-ta-inopacan.firebasestorage.app",
-  messagingSenderId: "802830439997",
-  appId: "1:802830439997:web:ceeb8d0e71d2ab413e3c54"
+apiKey: "AIzaSyDqnnRNmKsAq_0m3rV64XVqP3TDK8kkWl0",
+authDomain: "trabahao-ta-inopacan.firebaseapp.com",
+projectId: "trabahao-ta-inopacan",
+storageBucket: "trabahao-ta-inopacan.firebasestorage.app",
+messagingSenderId: "802830439997",
+appId: "1:802830439997:web:ceeb8d0e71d2ab413e3c54"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+let currentUserData = null;
+
+// HELPER FUNCTION
+
+function addText(parent, tag, value) {
+const element = document.createElement(tag);
+element.textContent = value ?? "";
+parent.appendChild(element);
+return element;
+}
+
+// REGISTRATION
+
 const registerForm = document.getElementById("registerForm");
 
 registerForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
 
-  const fullName = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const accountType = document.getElementById("accountType").value;
-  const message = document.getElementById("accountMessage");
+event.preventDefault();
 
-  message.textContent = "Creating your account...";
+const fullName = document.getElementById("fullName").value.trim();
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+const accountType = document.getElementById("accountType").value;
+const message = document.getElementById("accountMessage");
 
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+message.textContent = "Creating your account...";
 
-    await setDoc(doc(db, "users", result.user.uid), {
-      fullName: fullName,
-      email: email,
-      accountType: accountType,
-      municipality: "Inopacan",
-      province: "Leyte",
-      createdAt: serverTimestamp()
-    });
+try {
 
-    message.textContent =
-      "Registration successful! Welcome to TRABAHO TA!";
+const result = await createUserWithEmailAndPassword(
+auth, email, password
+);
 
-    registerForm.reset();
-
-  } catch (error) {
-    message.textContent = "Registration error: " + error.message;
-  }
+await setDoc(doc(db, "users", result.user.uid), {
+fullName,
+email,
+accountType,
+municipality: "Inopacan",
+province: "Leyte",
+createdAt: serverTimestamp()
 });
-// TRABAHO TA LOGIN FUNCTION
+
+message.textContent =
+"Registration successful! Welcome to TRABAHO TA!";
+
+registerForm.reset();
+
+} catch (error) {
+
+message.textContent = "Registration error: " + error.message;
+
+}
+
+});
+
+// LOGIN
+
 const loginForm = document.getElementById("loginForm");
 
-async function loadJobs() {
-  const jobList = document.getElementById("jobList");
-  jobList.textContent = "Loading available jobs...";
+loginForm.addEventListener("submit", async (event) => {
 
-  try {
-    console.log("Checking POSTS collection...");
+event.preventDefault();
+
+const email = document.getElementById("loginEmail").value.trim();
+const password = document.getElementById("loginPassword").value;
+const message = document.getElementById("loginMessage");
+
+message.textContent = "Logging in...";
+
+try {
+
+const result = await signInWithEmailAndPassword(auth, email, password);
+
+const userDoc = await getDoc(doc(db, "users", result.user.uid));
+
+if (!userDoc.exists()) {
+throw new Error("User profile not found.");
+}
+
+currentUserData = userDoc.data();
+
+document.getElementById("account-section").style.display = "none";
+document.getElementById("login-section").style.display = "none";
+
+if (currentUserData.accountType === "jobseeker") {
+
+document.getElementById("jobseekerDashboard").style.display = "block";
+
+document.getElementById("dashboardName").textContent =
+"Hello, " + currentUserData.fullName + "!";
+
+}
+
+else if (currentUserData.accountType === "employer") {
+
+document.getElementById("employerDashboard").style.display = "block";
+
+document.getElementById("employerName").textContent =
+"Hello, " + currentUserData.fullName + "!";
+
+await loadMyJobs();
+
+}
+
+else {
+throw new Error("Invalid account type.");
+}
+
+message.textContent = "Login successful!";
+
+} catch (error) {
+
+message.textContent = "Login failed: " + error.message;
+
+}
+
+});
+
+// FIND JOBS
+
+async function loadJobs() {
+
+const jobList = document.getElementById("jobList");
+
+jobList.textContent = "Loading available jobs...";
+
+try {
 
 const snapshot = await getDocs(collection(db, "posts"));
 
-console.log("POSTS loaded successfully:", snapshot.size);
-   console.log("Number of jobs:", snapshot.size);
-console.log("Job documents:", snapshot.docs.map(d => d.id)); jobList.innerHTML = "";
+jobList.innerHTML = "";
 
-    if (snapshot.empty) {
-      jobList.textContent = "No jobs available yet.";
-      return;
-    }
-
-    snapshot.forEach((jobDoc) => {
-      const job = jobDoc.data();
-
-      const card = document.createElement("div");
-      const title = document.createElement("h3");
-      const description = document.createElement("p");
-      const location = document.createElement("p");
-      const applyButton = document.createElement("button");
-      const message = document.createElement("p");
-
-      title.textContent =
-        job.title || job.jobTitle || "Job opportunity";
-
-      description.textContent =
-        job.description || "No description provided.";
-
-      location.textContent =
-        job.municipality || "Inopacan, Leyte";
-
-      applyButton.textContent = "Apply Now";
-      applyButton.type = "button";
-
-      applyButton.addEventListener("click", async () => {
-        const user = auth.currentUser;
-
-        if (!user) {
-          message.textContent = "Please login first to apply.";
-          return;
-        }
-
-        if (user.uid === (job.uid || job.employerId)) {
-          message.textContent =
-            "You cannot apply to your own job.";
-          return;
-        }
-
-        applyButton.disabled = true;
-        message.textContent = "Submitting application...";
-
-        try {
-          await setDoc(doc(collection(db, "applications")), {
-            jobId: jobDoc.id,
-            jobTitle: job.title || job.jobTitle || "Job opportunity",
-            employerId: job.uid || job.employerId,
-            applicantId: user.uid,
-            applicantEmail: user.email || "",
-            status: "pending",
-            createdAt: serverTimestamp()
-          });
-
-          message.textContent =
-            "Application submitted successfully!";
-
-        } catch (error) {
-          message.textContent =
-            "Application error: " + error.message;
-
-          applyButton.disabled = false;
-        }
-      });
-
-      card.appendChild(title);
-      card.appendChild(description);
-      card.appendChild(location);
-      card.appendChild(applyButton);
-      card.appendChild(message);
-
-      jobList.appendChild(card);
-    });
-
-  } catch (error) {
-  console.error("LOAD JOBS ERROR:", error.code, error.message);
-
-  jobList.textContent =
-    "Unable to load jobs: " + error.message;
+if (snapshot.empty) {
+jobList.textContent = "No jobs available yet.";
+return;
 }
+
+snapshot.forEach((jobDoc) => {
+
+const job = jobDoc.data();
+
+const card = document.createElement("div");
+card.className = "job-card";
+
+addText(card, "h3", job.title || "Job opportunity");
+addText(card, "p", job.description || "No description provided.");
+addText(card, "p", job.municipality || "Inopacan, Leyte");
+
+const applyButton = document.createElement("button");
+applyButton.textContent = "Apply Now";
+
+const message = document.createElement("p");
+
+applyButton.addEventListener("click", async () => {
+
+const user = auth.currentUser;
+
+if (!user || !currentUserData) {
+message.textContent = "Please login first.";
+return;
 }
+
+if (currentUserData.accountType !== "jobseeker") {
+message.textContent = "Only Job Seekers can apply.";
+return;
+}
+
+const employerId = job.uid || job.employerId;
+
+if (user.uid === employerId) {
+message.textContent = "You cannot apply to your own job.";
+return;
+}
+
+applyButton.disabled = true;
+message.textContent = "Submitting application...";
+
+try {
+
+const applicationRef = doc(collection(db, "applications"));
+
+await setDoc(applicationRef, {
+
+jobId: jobDoc.id,
+jobTitle: job.title || "Job opportunity",
+employerId: employerId,
+applicantId: user.uid,
+applicantName: currentUserData.fullName || "Job Seeker",
+applicantEmail: user.email || "",
+status: "pending",
+createdAt: serverTimestamp()
+
+});
+
+message.textContent = "Application submitted successfully!";
+
+} catch (error) {
+
+message.textContent = "Application error: " + error.message;
+applyButton.disabled = false;
+
+}
+
+});
+
+card.appendChild(applyButton);
+card.appendChild(message);
+
+jobList.appendChild(card);
+
+});
+
+} catch (error) {
+
+console.error("LOAD JOBS ERROR:", error);
+
+jobList.textContent = "Unable to load jobs: " + error.message;
+
+}
+
+}
+
 window.loadJobs = loadJobs;
-  async function loadMyApplications() {
-  const list = document.getElementById("myApplicationsList");
 
-  if (!auth.currentUser) {
-    list.textContent = "Please login first.";
-    return;
-  }
+// MY APPLICATIONS
 
-  list.textContent = "Loading your applications...";
+async function loadMyApplications() {
 
-  try {
-    const q = query(
-      collection(db, "applications"),
-      where("applicantId", "==", auth.currentUser.uid)
-    );
+const list = document.getElementById("myApplicationsList");
 
-    const snapshot = await getDocs(q);
+if (!auth.currentUser) {
+list.textContent = "Please login first.";
+return;
+}
 
-    if (snapshot.empty) {
-      list.textContent = "No applications yet.";
-      return;
-    }
+list.textContent = "Loading your applications...";
 
-    list.innerHTML = "";
+try {
 
-    snapshot.forEach((application) => {
-      const data = application.data();
+const q = query(
+collection(db, "applications"),
+where("applicantId", "==", auth.currentUser.uid)
+);
 
-      const item = document.createElement("div");
-      item.innerHTML = `
-        <h3>${data.jobTitle || "Job Application"}</h3>
-        <p>Status: ${data.status || "Pending"}</p>
-      `;
+const snapshot = await getDocs(q);
 
-      list.appendChild(item);
-    });
+list.innerHTML = "";
 
-  } catch (error) {
-    list.textContent = "Error: " + error.message;
-  }
+if (snapshot.empty) {
+list.textContent = "No applications yet.";
+return;
+}
+
+snapshot.forEach((application) => {
+
+const data = application.data();
+
+const card = document.createElement("div");
+card.className = "application-card";
+
+addText(card, "h3", data.jobTitle || "Job Application");
+addText(card, "p", "Status: " + (data.status || "pending"));
+
+list.appendChild(card);
+
+});
+
+} catch (error) {
+
+list.textContent = "Error: " + error.message;
+
+}
+
 }
 
 window.loadMyApplications = loadMyApplications;
-// EMPLOYER VIEW APPLICATIONS FUNCTION
-const viewApplicationsBtn = document.getElementById("viewApplicationsBtn");
-const applicationsList = document.getElementById("applicationsList");
 
-viewApplicationsBtn.addEventListener("click", async () => {
-  applicationsList.textContent = "Loading applications...";
+// EMPLOYER VIEW APPLICATIONS
 
-  try {
-    const applicationsQuery = query(
-  collection(db, "applications"),
-  where("employerId", "==", auth.currentUser.uid)
+const viewApplicationsBtn =
+document.getElementById("viewApplicationsBtn");
+
+const applicationsList =
+document.getElementById("applicationsList");
+
+viewApplicationsBtn.addEventListener("click", loadEmployerApplications);
+
+async function loadEmployerApplications() {
+
+if (!auth.currentUser) {
+applicationsList.textContent = "Please login first.";
+return;
+}
+
+applicationsList.textContent = "Loading applications...";
+
+try {
+
+const applicationsQuery = query(
+collection(db, "applications"),
+where("employerId", "==", auth.currentUser.uid)
 );
 
-    const snapshot = await getDocs(applicationsQuery);
+const snapshot = await getDocs(applicationsQuery);
 
-    if (snapshot.empty) {
-      applicationsList.textContent = "No applications yet.";
-      return;
-    }
+applicationsList.innerHTML = "";
 
-    applicationsList.innerHTML = "";
+if (snapshot.empty) {
+applicationsList.textContent = "No applications yet.";
+return;
+}
 
-    snapshot.forEach((application) => {
-      const data = application.data();
+snapshot.forEach((application) => {
 
-      const item = document.createElement("div");
-      item.innerHTML = `
-        <h4>${data.fullName || "Job Seeker"}</h4>
-        <p>${data.jobTitle || "Job Application"}</p>
-        <p>${data.email || ""}</p>
-      `;
+const data = application.data();
 
-      applicationsList.appendChild(item);
-    });
+const item = document.createElement("div");
+item.className = "application-card";
 
-  } catch (error) {
-    applicationsList.textContent =
-      "Error loading applications: " + error.message;
-  }
+addText(item, "h3", data.applicantName || "Job Seeker");
+addText(item, "p", "Job: " + (data.jobTitle || "Job Application"));
+addText(item, "p", "Email: " + (data.applicantEmail || "Not provided"));
+
+const status = addText(
+item, "p", "Status: " + (data.status || "pending")
+);
+
+status.className = "status";
+
+if (data.status === "pending") {
+
+const acceptButton = document.createElement("button");
+acceptButton.textContent = "Accept";
+acceptButton.className = "accept";
+
+acceptButton.addEventListener("click", () =>
+updateApplicationStatus(application.id, "accepted")
+);
+
+const rejectButton = document.createElement("button");
+rejectButton.textContent = "Reject";
+rejectButton.className = "reject";
+
+rejectButton.addEventListener("click", () =>
+updateApplicationStatus(application.id, "rejected")
+);
+
+item.appendChild(acceptButton);
+item.appendChild(rejectButton);
+
+}
+
+applicationsList.appendChild(item);
+
 });
 
-// EMPLOYER POST JOB FUNCTION
+} catch (error) {
+
+applicationsList.textContent =
+"Error loading applications: " + error.message;
+
+}
+
+}
+
+// ACCEPT / REJECT
+
+async function updateApplicationStatus(applicationId, newStatus) {
+
+try {
+
+await updateDoc(
+doc(db, "applications", applicationId),
+{
+status: newStatus
+}
+);
+
+await loadEmployerApplications();
+
+} catch (error) {
+
+applicationsList.textContent =
+"Status update error: " + error.message;
+
+}
+
+}
+
+// POST JOB
+
 const jobForm = document.getElementById("jobForm");
 
 jobForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
 
-  const title = document.getElementById("jobTitle").value.trim();
-  const description = document.getElementById("jobDescription").value.trim();
-  const municipality = document.getElementById("jobMunicipality").value.trim();
-  const message = document.getElementById("jobMessage");
+event.preventDefault();
 
-  message.textContent = "Posting your job...";
+if (!auth.currentUser) {
+alert("Please login first.");
+return;
+}
 
-  try {
-    await setDoc(doc(collection(db, "posts")), {
-      title: title,
-      description: description,
-      municipality: municipality,
-      province: "Leyte",
-      uid: auth.currentUser.uid,
-      createdAt: serverTimestamp()
-    });
+const title = document.getElementById("jobTitle").value.trim();
+const description = document.getElementById("jobDescription").value.trim();
+const municipality = document.getElementById("jobMunicipality").value.trim();
 
-    message.textContent = "Job posted successfully!";
-    jobForm.reset();
-    document.getElementById("jobMunicipality").value = "Inopacan, Leyte";
+const message = document.getElementById("jobMessage");
 
-    await loadJobs();
+message.textContent = "Posting your job...";
 
-  } catch (error) {
-    message.textContent = "Error posting job: " + error.message;
-    }
+try {
+
+await setDoc(doc(collection(db, "posts")), {
+
+title,
+description,
+municipality,
+province: "Leyte",
+uid: auth.currentUser.uid,
+createdAt: serverTimestamp()
+
 });
 
-loginForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+message.textContent = "Job posted successfully!";
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const message = document.getElementById("loginMessage");
+jobForm.reset();
 
-  message.textContent = "Logging in...";
+document.getElementById("jobMunicipality").value = "Inopacan, Leyte";
 
-  try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
+await loadMyJobs();
 
-    const userDoc = await getDoc(doc(db, "users", result.user.uid));
+} catch (error) {
 
-if (!userDoc.exists()) {
-  throw new Error("User profile not found.");
+message.textContent = "Error posting job: " + error.message;
+
 }
 
-const userData = userDoc.data();
-if (userData.accountType === "jobseeker") {
-  document.getElementById("jobseekerDashboard").style.display = "block";
-  document.getElementById("dashboardName").textContent =
-    "Hello, " + userData.fullName + "!";
-}
-
-if (userData.accountType === "employer") {
-  document.getElementById("employerDashboard").style.display = "block";
-  document.getElementById("employerName").textContent =
-    "Hello, " + userData.fullName + "!";
-}
-    message.textContent =
-      "Welcome back to TRABAHO TA! Login successful.";
-
-  } catch (error) {
-    message.textContent =
-      "Login failed: " + error.message;
-  }
 });
+
+// MANAGE MY JOB POSTS
+
+async function loadMyJobs() {
+
+const list = document.getElementById("myJobsList");
+
+if (!auth.currentUser) {
+list.textContent = "Please login first.";
+return;
+}
+
+list.textContent = "Loading your job posts...";
+
+try {
+
+const q = query(
+collection(db, "posts"),
+where("uid", "==", auth.currentUser.uid)
+);
+
+const snapshot = await getDocs(q);
+
+list.innerHTML = "";
+
+if (snapshot.empty) {
+list.textContent = "You have not posted any jobs yet.";
+return;
+}
+
+snapshot.forEach((jobDoc) => {
+
+const data = jobDoc.data();
+
+const card = document.createElement("div");
+card.className = "job-card";
+
+addText(card, "h3", data.title || "Job opportunity");
+addText(card, "p", data.description || "");
+addText(card, "p", data.municipality || "Inopacan, Leyte");
+
+const editButton = document.createElement("button");
+editButton.textContent = "Edit Job";
+editButton.className = "secondary";
+
+editButton.addEventListener("click", async () => {
+
+const newTitle = prompt("Enter new job title:", data.title || "");
+
+if (newTitle === null) return;
+
+if (!newTitle.trim()) {
+alert("Job title cannot be empty.");
+return;
+}
+
+const newDescription = prompt(
+"Enter new job description:",
+data.description || ""
+);
+
+if (newDescription === null) return;
+
+if (!newDescription.trim()) {
+alert("Job description cannot be empty.");
+return;
+}
+
+try {
+
+await updateDoc(doc(db, "posts", jobDoc.id), {
+title: newTitle.trim(),
+description: newDescription.trim()
+});
+
+alert("Job updated successfully!");
+
+await loadMyJobs();
+
+} catch (error) {
+
+alert("Edit error: " + error.message);
+
+}
+
+});
+
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete Job";
+deleteButton.className = "danger";
+
+deleteButton.addEventListener("click", async () => {
+
+if (!confirm("Are you sure you want to delete this job?")) {
+return;
+}
+
+try {
+
+await deleteDoc(doc(db, "posts", jobDoc.id));
+
+alert("Job deleted successfully!");
+
+await loadMyJobs();
+
+} catch (error) {
+
+alert("Delete error: " + error.message);
+
+}
+
+});
+
+card.appendChild(editButton);
+card.appendChild(deleteButton);
+
+list.appendChild(card);
+
+});
+
+} catch (error) {
+
+list.textContent = "Error loading jobs: " + error.message;
+
+}
+
+}
+
+window.loadMyJobs = loadMyJobs;
+
+// LOGOUT
+
+async function logoutUser() {
+
+try {
+
+await signOut(auth);
+
+currentUserData = null;
+
+document.getElementById("jobseekerDashboard").style.display = "none";
+document.getElementById("employerDashboard").style.display = "none";
+
+document.getElementById("account-section").style.display = "block";
+document.getElementById("login-section").style.display = "block";
+
+document.getElementById("jobList").innerHTML =
+"<p>Tap Find Jobs to see available jobs.</p>";
+
+document.getElementById("myApplicationsList").innerHTML =
+"<p>Tap My Applications to see your applications.</p>";
+
+document.getElementById("myJobsList").innerHTML =
+"<p>Tap Manage My Job Posts to see your jobs.</p>";
+
+document.getElementById("applicationsList").innerHTML =
+"<p>Tap View Applications to see applicants.</p>";
+
+document.getElementById("loginMessage").textContent =
+"Successfully logged out.";
+
+window.scrollTo({top: 0, behavior: "smooth"});
+
+} catch (error) {
+
+alert("Logout error: " + error.message);
+
+}
+
+}
+
+window.logoutUser = logoutUser;
 
 </script>
 
-
 </body>
 </html>
-
