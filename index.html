@@ -269,7 +269,39 @@ async function loadJobs() {
   }
 }
 window.loadJobs = loadJobs;
-loginForm.addEventListener("submit", async (event) => {
+// EMPLOYER POST JOB FUNCTION
+const jobForm = document.getElementById("jobForm");
+
+jobForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const title = document.getElementById("jobTitle").value.trim();
+  const description = document.getElementById("jobDescription").value.trim();
+  const municipality = document.getElementById("jobMunicipality").value.trim();
+  const message = document.getElementById("jobMessage");
+
+  message.textContent = "Posting your job...";
+
+  try {
+    await setDoc(doc(collection(db, "posts")), {
+      title: title,
+      description: description,
+      municipality: municipality,
+      province: "Leyte",
+      employerId: auth.currentUser.uid,
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent = "Job posted successfully!";
+    jobForm.reset();
+    document.getElementById("jobMunicipality").value = "Inopacan, Leyte";
+
+    await loadJobs();
+
+  } catch (error) {
+    message.textContent = "Error posting job: " + error.message;
+  }
+});loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = document.getElementById("loginEmail").value.trim();
