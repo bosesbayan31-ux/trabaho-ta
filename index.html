@@ -210,7 +210,7 @@ registerForm.addEventListener("submit", async (event) => {
 });
 // TRABAHO TA LOGIN FUNCTION
 const loginForm = document.getElementById("loginForm");
-async function loadJobs() {window.loadJobs = loadJobs;
+async function loadJobs() {
   const jobList = document.getElementById("jobList");
   jobList.textContent = "Loading available jobs...";
 
@@ -246,6 +246,7 @@ async function loadJobs() {window.loadJobs = loadJobs;
     jobList.textContent = "Unable to load jobs: " + error.message;
   }
 }
+window.loadJobs = loadJobs;
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
